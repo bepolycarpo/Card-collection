@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Card Collection AR</title>
-<meta name="theme-color" content="#0E0916">
+<title>Card Collection Cosplay AR · Haizza × ZFORCE</title>
+<meta name="theme-color" content="#1E070D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0E0916;--deep:#170C26;--panel:#1E1230;--line:rgba(242,236,247,.12);--violet:#7B2FF7;--pink:#FF2E9A;--cyan:#37DAE8;--lime:#C8F135;--paper:#F2ECF7;--muted:#BDB2CF;--dim:#8C80A3}
 *{box-sizing:border-box}
@@ -55,14 +55,50 @@ p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
 #ig.show{display:flex;animation:up .3s ease}
 #tip{color:var(--cyan);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
 html.ar,html.ar body{touch-action:none}
+
+/* Capa no estilo do álbum Card Collection Cosplay (identidade Haizza) */
+#start{--wine:#2D0506;--wine2:#5A1A1F;--blood:#8E2A24;--bone:#ECE6E4;
+  background:radial-gradient(80% 45% at 15% 8%,rgba(142,42,36,.55),transparent 70%),radial-gradient(70% 40% at 100% 100%,rgba(123,47,247,.28),transparent 70%),linear-gradient(180deg,#3A0A0C 0%,var(--wine) 45%,#1E070D 100%)}
+#start::before{opacity:.05}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top .logo{width:96px}
+.cover{position:relative;border:1px solid rgba(236,230,228,.22);border-radius:6px;padding:26px 20px 22px;text-align:center;color:var(--bone);
+  background:radial-gradient(60% 50% at 20% 15%,rgba(142,42,36,.6),transparent 70%),radial-gradient(70% 60% at 85% 90%,rgba(0,0,0,.55),transparent 70%),var(--wine2);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.55),0 18px 40px rgba(0,0,0,.45)}
+.cover::after{content:"";position:absolute;inset:8px;border:1px solid rgba(236,230,228,.12);border-radius:3px;pointer-events:none}
+.hz{display:block;width:min(100%,420px);height:auto;margin:0 auto;color:var(--bone)}
+.cover .sep{width:56px;height:2px;margin:18px auto 14px;background:var(--bone);opacity:.6}
+.cover .t1{font-family:Montserrat,Sora,sans-serif;font-weight:800;font-size:clamp(26px,8vw,40px);letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.cover .t2{font-family:Montserrat,Sora,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase;margin-top:8px;opacity:.85}
+.cover .ar{display:inline-block;margin-top:16px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--lime)}
+.cover .by{margin-top:14px;font-size:12px;color:rgba(236,230,228,.7)}
+.cover .by a{color:var(--bone);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(236,230,228,.4)}
+.g{background:rgba(30,7,13,.7);border-style:dashed;border-color:rgba(236,230,228,.25)}
+.credit{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){#info{animation:none}.band span{animation:none}}
 </style>
 </head>
 <body>
 <div id="start"><div class="wrap">
-  <img class="logo" src="zforce-logo.svg" alt="ZFORCE">
-  <div class="tag">Realidade aumentada · Cosplay</div>
-  <h1>Card Collection <em>AR</em></h1>
+  <div class="top"><img class="logo" src="zforce-logo.svg" alt="ZFORCE"><span>Realidade aumentada</span></div>
+  <div class="cover">
+    <svg class="hz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1740 560" role="img" aria-label="Haizza — Fotografia &amp; Conteúdo Geek">
+<text x="815" y="72" text-anchor="middle" font-family="Montserrat, Sora, Arial, sans-serif" font-weight="600" font-size="66" letter-spacing="4" fill="currentColor" textLength="1330" lengthAdjust="spacingAndGlyphs">· FOTOGRAFIA &amp; CONTEÚDO GEEK ·</text>
+<g transform="translate(-30,-25)" fill="currentColor" fill-rule="evenodd">
+<path d="M42 150H122V322H205V150H288V585H205V412H122V585H42Z"/>
+<path id="A" d="M325 585L478 150H502L655 585H570L550 540H430L410 585ZM490 372L456 470H524Z"/>
+<path d="M695 228L768 150V585H695Z"/>
+<path id="Z" d="M832 150H1072V222L925 510H1075V585H818V512L965 222H832Z"/>
+<use href="#Z" x="294"/>
+<use href="#A" x="1097"/>
+</g>
+</svg>
+    <div class="sep"></div>
+    <div class="t1">Card Collection</div>
+    <div class="t2">Cosplay · 2026</div>
+    <div class="ar">Edição realidade aumentada</div>
+    <div class="by">Álbum idealizado por Haizza · <a href="https://instagram.com/haizzabr" target="_blank" rel="noopener">@haizzabr</a></div>
+  </div>
   <p>Escolha o grupo da figurinha, aponte a câmera para ela no álbum e veja ela ganhar vida.</p>
   <div class="band" aria-hidden="true"><span>DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // </span></div>
   <div class="exe"><div class="bar"><span>FIGURINHAS.EXE</span><span>_ □ ×</span></div><div class="body">
@@ -70,6 +106,7 @@ html.ar,html.ar body{touch-action:none}
   </div></div>
   <div class="press">▶ Press start: escolha um grupo</div>
   <div id="err"></div>
+  <div class="credit">Card Collection Cosplay © Haizza · Realidade aumentada por ZFORCE</div>
 </div></div>
 <div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill c" id="grp"></span></div>
 <div id="hint">Procurando figurinha…</div>
