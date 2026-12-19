@@ -95,14 +95,75 @@ button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
 .slot.empty{border:1.5px dashed rgba(236,230,228,.28);background:rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:4px}
 .slot.empty b{font-family:Montserrat,Sora,sans-serif;font-size:15px;font-weight:800;color:rgba(236,230,228,.4)}
 .slot.empty small{font-size:9px;line-height:1.2;color:rgba(236,230,228,.45);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media (prefers-reduced-motion:reduce){#info{animation:none}button.slot{transform:none}.band span{animation:none}}
+
+/* ===== Álbum folheável (recriação do Card Collection Cosplay 2026) ===== */
+.lead{text-align:center;font-size:14px}
+.bookwrap{perspective:2200px;display:flex;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book{position:relative;width:min(100%,470px);aspect-ratio:210/297;transform-style:preserve-3d}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 12px 0 18px -10px rgba(0,0,0,.6)}
+.leaf.drag{transition:none}
+.leaf.gone{transform:rotateY(-178deg)}
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 7%,transparent 93%,rgba(255,255,255,.05));opacity:var(--sh,1)}
+.pg{position:absolute;inset:0;font-family:Montserrat,Sora,sans-serif;color:#fff}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.nav .pill{min-width:52px;justify-content:center;font-size:20px;background:var(--panel)}
+.nav .pill:disabled{opacity:.35}
+/* capa */
+.p-cover{background:radial-gradient(40% 26% at 62% 14%,#5b3bd1 0,#2a1a7a 60%,transparent 61%),radial-gradient(90% 60% at 20% 20%,#ff4fa0aa,transparent 60%),radial-gradient(80% 50% at 90% 40%,#3b6bff99,transparent 60%),linear-gradient(180deg,#2b1468 0%,#a1307e 45%,#e2574c 70%,#6b1b4f 100%)}
+.p-cover .mt{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,#b33a6e,#3a0f3a);clip-path:polygon(0 30%,12% 12%,22% 28%,35% 6%,48% 30%,60% 14%,72% 26%,86% 4%,100% 22%,100% 100%,0 100%)}
+.p-cover .mt2{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#7a1f4c,#1d0620);clip-path:polygon(0 40%,18% 18%,30% 34%,46% 10%,62% 36%,80% 16%,100% 38%,100% 100%,0 100%)}
+.p-cover .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 8%,#fff,transparent),radial-gradient(1px 1px at 30% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 6%,#fff,transparent),radial-gradient(1px 1px at 88% 24%,#fff,transparent),radial-gradient(1px 1px at 50% 4%,#fff,transparent),radial-gradient(1px 1px at 8% 30%,#fff,transparent)}
+.p-cover .ttl{position:absolute;left:6%;right:6%;top:40%;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.p-cover .ttl h2{margin:0;font-size:clamp(17px,5.2vw,24px);font-weight:800;letter-spacing:.01em}
+.p-cover .ttl p{margin:6px 0 0;color:#fff;font-size:clamp(8px,2.3vw,10.5px);font-weight:700;line-height:1.35;text-transform:uppercase}
+.p-cover .hzc{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:44%;color:#fff;opacity:.95}
+.p-cover .ar{position:absolute;left:50%;top:60%;transform:translateX(-50%);padding:5px 10px;background:var(--lime);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.p-cover .hint{position:absolute;right:5%;bottom:4%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-6px)}}
+/* intro */
+.p-intro{background:linear-gradient(180deg,#8ec5ec 0,#8ec5ec 84%,#2f6b35 84%);display:grid;grid-template-columns:24% 1fr;color:#222}
+.p-intro .col{background:#e8a33b;border-right:4px solid #e4c544;display:flex;flex-direction:column;gap:3%;padding:4% 7%}
+.p-intro .main{padding:4% 5% 3%;display:flex;flex-direction:column;gap:2.2%;min-width:0}
+.p-intro h3{margin:0;text-align:center;font-size:clamp(13px,4vw,18px);font-weight:800;line-height:1.05;color:#1e1e1e}
+.p-intro .sub{text-align:center;font-size:clamp(7px,2vw,9px);font-weight:800}
+.p-intro .box{background:#e8a33b;border-radius:10px;padding:4% 5%;font-size:clamp(5.6px,1.65vw,7.6px);line-height:1.35;font-weight:600}
+.p-intro .box b{font-weight:800}
+.p-intro .box h4{margin:4px 0 2px;font-size:1.15em;font-weight:800;text-align:center;letter-spacing:.04em}
+.p-intro .cats{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.p-intro .cats span::before{content:"";display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:3px;vertical-align:-1px;background:var(--c);border:1px solid #0004}
+.p-intro .disc{background:#4f74a8;color:#fff;font-size:clamp(5.6px,1.6vw,7.4px);line-height:1.35;padding:3% 4%;text-align:center;font-weight:600}
+.p-intro .bot{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:auto}
+.p-intro .bot .cell{color:#3a3a3a;flex:1;text-transform:none}
+.p-intro .bot>div{display:flex;flex-direction:column;gap:3px;font-size:clamp(5.6px,1.6vw,7.4px);font-weight:800;color:#fff;text-align:center;text-transform:uppercase}
+/* folhas de figurinhas */
+.p-sheet{background:radial-gradient(40% 20% at 70% 85%,rgba(255,46,154,.35),transparent 70%),radial-gradient(50% 30% at 20% 50%,rgba(80,110,255,.28),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(160,180,255,.18) 47%,transparent 54%),linear-gradient(160deg,#141419,#06060a 60%,#121018);display:grid;grid-template-columns:1fr 9%;padding:4% 2% 4% 4%}
+.p-sheet.lft{grid-template-columns:9% 1fr;padding:4% 4% 4% 2%}
+.p-sheet .side{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(9px,2.8vw,13px);letter-spacing:.04em;color:#fff}
+.p-sheet.rgt .side{transform:none}
+.p-sheet .cells{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:3%;min-height:0}
+.cell{position:relative;background:#f2f2f2;color:#3a3a3a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:1px;min-height:0;overflow:hidden}
+.cell b{font-size:clamp(13px,4.2vw,20px);font-weight:800;line-height:1}
+.cell small{font-size:clamp(4.5px,1.35vw,6.5px);font-weight:800;line-height:1.15;margin-top:3px;text-transform:uppercase}
+.cell .glued{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;padding:0;margin:0;display:block}
+button.stk{appearance:none;border:0;padding:0;cursor:pointer;font:inherit;box-shadow:0 2px 5px rgba(0,0,0,.6)}
+button.stk.loading{animation:pulse .8s ease-in-out infinite alternate}
+button.stk:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.cell.ban{background:linear-gradient(160deg,#28224a,#0d0b18);color:#fff;justify-content:flex-start;padding:8% 6%;gap:6%}
+.cell.ban em{font-style:normal;font-size:clamp(5px,1.5vw,7px);font-weight:800;line-height:1.25;letter-spacing:.06em}
+.cell.ban svg{width:100%;margin-top:auto;color:#fff}
+.apoio{grid-column:1/-1;background:linear-gradient(90deg,#1b0f33,#3a1550 50%,#0f1f3a);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:800;font-size:clamp(9px,2.8vw,13px);letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
+.apoio i{font-style:normal;color:#ffd23f;text-shadow:0 0 8px #ff4f9c}
+/* contracapa */
+.p-back{background:radial-gradient(60% 40% at 50% 30%,#7a2a8a,transparent 70%),linear-gradient(180deg,#25124f,#6e2063 55%,#b8443e);display:flex;flex-direction:column;justify-content:flex-end;padding:8% 7%;gap:4%}
+.p-back p{margin:0;color:#fff;font-size:clamp(8px,2.4vw,11px);font-weight:800;line-height:1.45;text-transform:uppercase}
+.p-back .zf{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.p-back .zf img{width:72px}
+@media (prefers-reduced-motion:reduce){#info{animation:none}.leaf{transition:none}.p-cover .hint{animation:none}button.slot{transform:none}.band span{animation:none}}
 </style>
 </head>
 <body>
 <div id="start"><div class="wrap">
-  <div class="top"><img class="logo" src="zforce-logo.svg" alt="ZFORCE"><span>Realidade aumentada</span></div>
-  <div class="cover">
-    <svg class="hz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1740 560" role="img" aria-label="Haizza — Fotografia &amp; Conteúdo Geek">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hzlogo" viewBox="0 0 1740 560">
 <text x="815" y="72" text-anchor="middle" font-family="Montserrat, Sora, Arial, sans-serif" font-weight="600" font-size="66" letter-spacing="4" fill="currentColor" textLength="1330" lengthAdjust="spacingAndGlyphs">· FOTOGRAFIA &amp; CONTEÚDO GEEK ·</text>
 <g transform="translate(-30,-25)" fill="currentColor" fill-rule="evenodd">
 <path d="M42 150H122V322H205V150H288V585H205V412H122V585H42Z"/>
@@ -112,21 +173,16 @@ button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
 <use href="#Z" x="294"/>
 <use href="#A" x="1097"/>
 </g>
-</svg>
-    <div class="sep"></div>
-    <div class="t1">Card Collection</div>
-    <div class="t2">Cosplay · 2026</div>
-    <div class="ar">Edição realidade aumentada</div>
-    <div class="by">Álbum idealizado por Haizza · <a href="https://instagram.com/haizzabr" target="_blank" rel="noopener">@haizzabr</a></div>
+</symbol></svg>
+  <div class="top"><img class="logo" src="zforce-logo.svg" alt="ZFORCE"><span>Realidade aumentada</span></div>
+  <p class="lead">Passe as folhas com o dedo. Toque numa figurinha colada, aponte a câmera para ela no seu álbum e veja ela ganhar vida.</p>
+  <div class="bookwrap">
+    <div id="book" class="book" aria-roledescription="álbum" aria-live="polite"></div>
   </div>
-  <p>Toque numa figurinha colada abaixo, aponte a câmera para ela no seu álbum e veja ela ganhar vida.</p>
-  <div class="band" aria-hidden="true"><span>DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // </span></div>
-  <div class="exe"><div class="bar"><span>ÁLBUM.EXE</span><span>_ □ ×</span></div><div class="body">
-    <div class="album" id="groups"></div>
-  </div></div>
-  <div class="press">▶ Press start: toque numa figurinha</div>
+  <div class="nav"><button class="pill" id="prev" aria-label="Folha anterior">‹</button><span id="pg">1 / 1</span><button class="pill" id="next" aria-label="Próxima folha">›</button></div>
   <div id="err"></div>
-  <div class="credit">Card Collection Cosplay © Haizza · Realidade aumentada por ZFORCE</div>
+  <div class="band" aria-hidden="true"><span>DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // </span></div>
+  <div class="credit">Card Collection Cosplay 2026 © Haizza · Realidade aumentada por ZFORCE</div>
 </div></div>
 <div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill c" id="grp"></span></div>
 <div id="hint">Procurando figurinha…</div>
@@ -146,18 +202,83 @@ const H = 4/3;
 const $ = id => document.getElementById(id);
 
 const where = {}; GROUPS.forEach((g, gi) => g.forEach(st => where[st.n] = gi));
-const PER = 12, pages = [];
-for (let a = 0; a <= 151; a += PER) pages.push(a);
-$("groups").innerHTML = pages.map((a, pi) => {
-  const b = Math.min(a + PER - 1, 151), pad = k => String(k).padStart(3, "0");
-  let cells = "";
-  for (let k = a; k <= b; k++) {
-    const n = pad(k), r = ALBUM[n], cat = r ? r[1] : "";
-    if (n in where) cells += `<button class="slot c-${cat}" data-n="${n}" aria-label="Figurinha ${n}, ${r ? r[0] : ""}: abrir a câmera"><img src="img/${n}.jpg" alt="" loading="lazy"><i>${n}</i></button>`;
-    else cells += `<div class="slot empty${r ? " reg" : ""}"><b>${n}</b>${r ? `<small>${r[0]}</small>` : ""}</div>`;
+/* ===== Álbum folheável ===== */
+const pad2 = k => String(k).padStart(2, "0"), pad3 = k => String(k).padStart(3, "0");
+function cell(k) {
+  const n = pad3(k), r = ALBUM[n], lbl = k < 100 ? pad2(k) : String(k);
+  if (n in where) return `<div class="cell"><button class="stk glued c-${r ? r[1] : ""}" data-n="${n}" aria-label="Figurinha ${lbl}${r ? ", " + r[0] : ""}: abrir a câmera"><img class="glued" src="img/${n}.jpg" alt="" loading="lazy" draggable="false"></button></div>`;
+  return `<div class="cell"><b>${lbl}</b><small>Card Collection<br>Cosplay</small></div>`;
+}
+const SIDE = `<div class="side">@CARDCOLLECTIONCOSPLAY</div>`;
+function sheet(nums, i, extra = "", first = "") {
+  const lr = i % 2 ? "lft" : "rgt";
+  const cells = `<div class="cells">${first}${nums.map(cell).join("")}${extra}</div>`;
+  return `<div class="pg p-sheet ${lr}">${lr === "lft" ? SIDE + cells : cells + SIDE}</div>`;
+}
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const special = k => `<div class="cell"><b>${k}</b><small>Card Collection<br>Cosplay</small></div>`;
+const HZ = `<svg viewBox="0 0 1740 560" aria-hidden="true"><use href="#hzlogo"/></svg>`;
+const LEAVES = [
+  `<div class="pg p-cover"><div class="stars"></div><div class="hzc">${HZ}</div><div class="mt"></div><div class="mt2"></div>
+    <div class="ttl"><h2>CARD COLLECTION COSPLAY 2026</h2><p>Heróis, vilões, aventureiros e sonhadores.<br>Todos reunidos em uma coleção destinada à eternidade.</p></div>
+    <div class="ar">Edição realidade aumentada</div><div class="hint">Arraste para abrir ‹</div></div>`,
+  `<div class="pg p-intro"><div class="col">${[200,300,400,500].map(special).join("")}</div><div class="main">
+    <h3>CARD COLLECTION<br>COSPLAY 2026</h3><div class="sub">Bem-vindo ao universo onde personagens ganham vida</div>
+    <div class="box"><b>Como funciona:</b> colecione figurinhas exclusivas, troque figurinhas com amigos, complete o álbum e faça parte da história.<br>
+      <b>Sobre o projeto:</b> o Card Collection Cosplay 2026 é um projeto artístico independente idealizado por Haizza.
+      <h4>“Mais que figurinhas. Uma coleção de histórias, personagens e memórias.”</h4><div style="text-align:center"><b>Idealização e Produção: Haizza</b></div>
+      <h4>CLASSIFICAÇÃO DAS CORES</h4><div class="cats">
+      <span style="--c:#F5C518">Amarela brilhante — Lendária</span><span style="--c:#3DBE6B">Verde — Convidados</span>
+      <span style="--c:#38B6D6">Azul — Jurados</span><span style="--c:#FF5FA8">Rosa — Apoiadores</span>
+      <span style="--c:#C9CED6">Prata — Comunidade</span><span style="--c:#9B59F5">Roxa — Destaque</span></div></div>
+    <div class="disc">Todos os personagens mencionados pertencem aos seus respectivos criadores e detentores de direitos. Este álbum é um projeto independente dedicado à arte cosplay e à cultura geek. As imagens utilizadas possuem autorização dos cosplayers participantes.</div>
+    <div class="bot"><div>Projeto Card Collection Cosplay${special(501)}</div><div>Siga no Instagram${special(526)}</div></div>
+  </div></div>`,
+  sheet(range(0, 10), 2, "", `<div class="cell ban"><em>DESCUBRA.<br>COLECIONE.<br>COMPLETE.</em>${HZ}</div>`),
+];
+for (let a = 11, i = 3; a <= 131; a += 12, i++) LEAVES.push(sheet(range(a, a + 11), i));
+LEAVES.push(sheet(range(143, 151), LEAVES.length, `<div class="apoio">Apoio: <i>Tropeiro Nerd</i></div>`));
+LEAVES.push(`<div class="pg p-back"><p>Colecione histórias.<br>Celebre talentos.<br>Eternize memórias.<br>Porque o verdadeiro tesouro deste álbum<br>não são as figurinhas…<br>são os cosplayers que fazem parte dele.</p>
+  <div class="zf"><img src="zforce-logo.svg" alt="ZFORCE"><span>Realidade aumentada</span></div></div>`);
+
+const book = $("book");
+book.innerHTML = LEAVES.map((h, i) => `<div class="leaf" style="z-index:${LEAVES.length - i}">${h}</div>`).join("");
+const leaves = [...book.children];
+let page = 0;
+function show() {
+  leaves.forEach((l, i) => { l.classList.toggle("gone", i < page); l.style.transform = ""; l.inert = i !== page; });
+  $("pg").textContent = `${page + 1} / ${leaves.length}`;
+  $("prev").disabled = page === 0; $("next").disabled = page === leaves.length - 1;
+}
+function go(d) { page = Math.max(0, Math.min(leaves.length - 1, page + d)); show(); }
+$("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
+document.addEventListener("keydown", e => { if (scene) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+show();
+
+/* arrastar com o dedo: puxar para a esquerda vira a folha, para a direita volta */
+let sx = 0, sy = 0, drag = null, bMoved = false, W = 1;
+book.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; bMoved = false; drag = null; W = book.offsetWidth; });
+book.addEventListener("pointermove", e => {
+  if (e.buttons === 0 && e.pointerType === "mouse") return;
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  if (!drag) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
+    bMoved = true;
+    if (dx < 0 && page < leaves.length - 1) drag = { l: leaves[page], dir: 1 };
+    else if (dx > 0 && page > 0) drag = { l: leaves[page - 1], dir: -1 };
+    else return;
+    drag.l.classList.add("drag"); try { book.setPointerCapture(e.pointerId); } catch (_) {}
   }
-  return `<section class="page"><header><span>Pág. ${String(pi + 1).padStart(2, "0")}</span><span>${pad(a)}–${pad(b)}</span></header><div class="grid">${cells}</div></section>`;
-}).join("");
+  const f = Math.max(0, Math.min(1, drag.dir === 1 ? -dx / W : 1 - dx / W));
+  drag.l.style.transform = `rotateY(${-178 * f}deg)`; drag.l.style.setProperty("--sh", 1 - f * .5);
+});
+function end(e) {
+  if (!drag) return;
+  const dx = e.clientX - sx, l = drag.l, dir = drag.dir; drag = null;
+  l.classList.remove("drag"); l.style.removeProperty("--sh");
+  if (Math.abs(dx) > W * .22) go(dir); else show();
+}
+book.addEventListener("pointerup", end); book.addEventListener("pointercancel", end);
 
 let scene = null, current = null;
 
@@ -276,7 +397,7 @@ document.addEventListener("touchend", e => {
     t0 = null;
   }
 });
-$("groups").addEventListener("click", e => { const b = e.target.closest(".slot[data-n]"); if (b && !scene) open(where[b.dataset.n], b); });
+book.addEventListener("click", e => { if (bMoved) { bMoved = false; return; } const b = e.target.closest(".stk[data-n]"); if (b && !scene) open(where[b.dataset.n], b); });
 $("back").addEventListener("click", close);
 }
 </script>
