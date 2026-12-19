@@ -276,7 +276,7 @@ button.stk.c-dest{box-shadow:0 0 8px 1px rgba(155,89,245,.75)}
 <div id="reveal" role="dialog" aria-modal="true" aria-labelledby="rvName">
   <div class="rv-stage"><div class="rv-card" id="rvCard"><img id="rvImg" alt=""><div class="holo"></div><div class="glare"></div><div class="fx"></div></div></div>
   <div class="rv-cat" style="background:none;color:var(--muted);padding:0">Sua figurinha</div><div class="rv-name" id="rvName"></div><div class="rv-cat" id="rvCat"></div>
-  <div class="rv-btns"><button class="pill c" id="rvAr">📷 Abrir a câmera (realidade aumentada)</button><a class="pill" id="rvIg" target="_blank" rel="noopener"></a><a class="pill zf" id="rvZf" href="https://instagram.com/zforce_ofc" target="_blank" rel="noopener">Instagram da ZFORCE · @zforce_ofc</a><button class="pill" id="rvClose">Voltar ao álbum</button></div>
+  <div class="rv-btns"><button class="pill c" id="rvAr">📷 Abrir a câmera (realidade aumentada)</button><a class="pill" id="rvIg" target="_blank" rel="noopener"></a><a class="pill zf" id="rvZf" href="https://instagram.com/zforce_ofc" target="_blank" rel="noopener">Instagram da ZFORCE · @zforce_ofc</a><a class="pill zf" id="rvZfSite" href="https://zforceoficial.com.br" target="_blank" rel="noopener">Site da ZFORCE · zforceoficial.com.br</a><button class="pill" id="rvClose">Voltar ao álbum</button></div>
 </div>
 <div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill c" id="grp"></span></div>
 <div id="hint">Procurando figurinha…</div>
@@ -581,7 +581,7 @@ function reveal(n) {
   $("rvImg").src = "img/" + n + ".jpg";
   $("rvName").textContent = (st.name || r[0]) + " · " + (+n < 100 ? n.slice(1) : n);
   $("rvCat").textContent = CATN[cat] || "";
-  const ig = $("rvIg"); $("rvZf").style.display = ZF_TEAM.includes(n) ? "" : "none";
+  const ig = $("rvIg"); $("rvZf").style.display = $("rvZfSite").style.display = ZF_TEAM.includes(n) ? "" : "none";
   if (st.ig) { ig.href = "https://instagram.com/" + st.ig; ig.textContent = "@" + st.ig; ig.style.display = ""; } else ig.style.display = "none";
   $("rvAr").focus({ preventScroll: true });
 }
