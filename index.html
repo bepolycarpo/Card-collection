@@ -45,12 +45,16 @@ p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
 .pill.c{color:var(--ink);background:var(--cyan);border-color:var(--cyan);font-weight:800}
 #hint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:none;padding:10px 16px;border-radius:8px;background:rgba(14,9,22,.85);border:1px solid var(--cyan);color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 #info{position:fixed;left:16px;right:22px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:11;display:none;flex-direction:column;animation:up .35s ease}
-#info .body{display:flex;align-items:center;gap:12px}
+#info .body{display:flex;align-items:center;gap:12px}#info>div:last-child{padding-top:0}
 @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 #num{flex:none;min-width:58px;height:50px;padding:0 8px;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--ink);background:var(--lime)}
 #name{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #sub{color:var(--muted);font-size:12px}
 .a-enter-vr,.a-enter-ar{display:none!important}
+#ig{display:none;margin-top:10px;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:8px;background:linear-gradient(90deg,var(--violet),var(--pink));color:var(--paper);font-weight:800;font-size:14px;text-decoration:none}
+#ig.show{display:flex;animation:up .3s ease}
+#tip{color:var(--cyan);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+html.ar,html.ar body{touch-action:none}
 @media (prefers-reduced-motion:reduce){#info{animation:none}.band span{animation:none}}
 </style>
 </head>
@@ -69,13 +73,13 @@ p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
 </div></div>
 <div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill c" id="grp"></span></div>
 <div id="hint">Procurando figurinha…</div>
-<div id="info" class="exe"><div class="bar"><span>FIGURINHA.EXE</span><span>JOIN THE FORCE</span></div><div class="body"><div id="num"></div><div style="min-width:0"><div id="name"></div><div id="sub">Card Collection Cosplay</div></div></div></div>
+<div id="info" class="exe"><div class="bar"><span>FIGURINHA.EXE</span><span>JOIN THE FORCE</span></div><div class="body"><div id="num"></div><div style="min-width:0"><div id="name"></div><div id="sub">Card Collection Cosplay</div></div></div><div style="padding:0 12px 12px"><a id="ig" target="_blank" rel="noopener"></a><div id="tip">1 dedo gira · 2 dedos aumentam · toque para ver o Instagram</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <script>
 {
-/* Lista das figurinhas. Para adicionar um vídeo: { n:"054", name:"...", video:"videos/054.mp4" } */
-const STICKERS = [{"n": "000", "name": "Haizza"}, {"n": "001", "name": "Ícaro"}, {"n": "002", "name": "Ayu Bacos"}, {"n": "003", "name": "Saky Ch4n"}, {"n": "004", "name": "Julha"}, {"n": "005", "name": "Luisa"}, {"n": "006", "name": "Shirou"}, {"n": "007", "name": "Dancard"}, {"n": "008", "name": "Nessie"}, {"n": "009", "name": "Mélanya"}, {"n": "011", "name": "Wilverse"}, {"n": "012", "name": "Elânio César"}, {"n": "013", "name": "Lennon"}, {"n": "014", "name": "Long Lee"}, {"n": "015", "name": "Israel Rogers"}, {"n": "016", "name": "Ryan Cristian"}, {"n": "017", "name": "Kohaku"}, {"n": "018", "name": "Felipe Ferreira"}, {"n": "019", "name": "Vick"}, {"n": "020", "name": "Ronnie Harada"}, {"n": "021", "name": "Sara Harada"}, {"n": "022", "name": "Roberto Peres"}, {"n": "023", "name": "Athilio Henrique"}, {"n": "024", "name": "Rafaella Matos"}, {"n": "025", "name": "João Ricardo"}, {"n": "026", "name": "Paulo Henrique"}, {"n": "027", "name": "Izabela Moura"}, {"n": "028", "name": "Paulinha"}, {"n": "029", "name": "Rebeka Stinson"}, {"n": "030", "name": "Sophie Librelon"}, {"n": "031", "name": "Diogo Walker"}, {"n": "032", "name": "Ana Moreira"}, {"n": "033", "name": "Vitor Soares"}, {"n": "035", "name": "Rubens Junior"}, {"n": "036", "name": "Mariana Júlia"}, {"n": "038", "name": "Tiago Gomes"}, {"n": "039", "name": "Wandley Silva"}, {"n": "040", "name": "Emiya"}, {"n": "041", "name": "Will Nagarato"}, {"n": "042", "name": "Ju Matoso"}, {"n": "043", "name": "Samuel Alves"}, {"n": "044", "name": "Davi Ferreira"}, {"n": "045", "name": "Brener Trevas"}, {"n": "046", "name": "Gandra Peter"}, {"n": "047", "name": "Giovanna Furini"}, {"n": "048", "name": "Janne Mire"}, {"n": "051", "name": "Gabriel Vitor"}, {"n": "052", "name": "Evelyn"}, {"n": "053", "name": "Gabriel Henrique"}, {"n": "054", "name": "Breno ZForce"}, {"n": "055", "name": "Guilherme"}, {"n": "056", "name": "Xado"}, {"n": "057", "name": "Ally Rocha"}, {"n": "058", "name": "Tay"}, {"n": "083", "name": "Aly Gomes ZForce"}, {"n": "084", "name": "Troco do Pão"}, {"n": "086", "name": "Camila Uchirra"}, {"n": "087", "name": "Mael"}, {"n": "089", "name": "Ado Viana NXP"}, {"n": "090", "name": "Ale Russo"}, {"n": "092", "name": "Raquel Gomes"}, {"n": "093", "name": "Andres Luiz"}, {"n": "096", "name": "Alex"}, {"n": "097", "name": "Vitória Ribeiro"}, {"n": "101", "name": "Chrystian Félix"}, {"n": "104", "name": "Danilo Henrique"}, {"n": "105", "name": "Clauz - Fotógrafo"}, {"n": "106", "name": "Deka - Fotógrafo"}, {"n": "108", "name": "Thiago - Fotógrafo"}, {"n": "109", "name": "XP Diário"}, {"n": "110", "name": "Gabriel Silva"}, {"n": "112", "name": "Thalles"}, {"n": "113", "name": "Mary"}, {"n": "114", "name": "Gustavo Lima"}, {"n": "115", "name": "Logantônio"}, {"n": "116", "name": "Rafael Souza"}, {"n": "117", "name": "Geanderson"}, {"n": "119", "name": "Suh Silva"}, {"n": "120", "name": "Bárbara Tamires"}, {"n": "121", "name": "Warley Martins"}, {"n": "125", "name": "Diegon Kenshin"}, {"n": "126", "name": "Augustus"}, {"n": "127", "name": "Yasmin Emanuelle"}, {"n": "128", "name": "Augusto Caires"}, {"n": "129", "name": "Ana Luiza"}, {"n": "130", "name": "Paolla Moon"}, {"n": "131", "name": "Edy"}, {"n": "132", "name": "Mateus Reis"}, {"n": "133", "name": "Hyakuya"}, {"n": "135", "name": "Chanzinha"}, {"n": "136", "name": "Ra Morais"}, {"n": "137", "name": "Dyoxx"}, {"n": "138", "name": "Vine Oliveira"}, {"n": "139", "name": "Nanda Gonçalves"}, {"n": "140", "name": "João Luís"}, {"n": "141", "name": "Ninja"}, {"n": "142", "name": "Angel Manini"}, {"n": "143", "name": "Henrique Reis"}, {"n": "145", "name": "Karollyne Nunes"}, {"n": "147", "name": "Gleidson Luiz"}, {"n": "150", "name": "Sabrina Sasa"}, {"n": "151", "name": "Igor Esmera"}];
+/* Lista das figurinhas. Vídeo: video:"videos/054.mp4". Instagram: ig:"usuario" (sem @) */
+const STICKERS = [{"n": "000", "name": "Haizza"}, {"n": "001", "name": "Ícaro"}, {"n": "002", "name": "Ayu Bacos"}, {"n": "003", "name": "Saky Ch4n"}, {"n": "004", "name": "Julha"}, {"n": "005", "name": "Luisa"}, {"n": "006", "name": "Shirou"}, {"n": "007", "name": "Dancard"}, {"n": "008", "name": "Nessie"}, {"n": "009", "name": "Mélanya"}, {"n": "011", "name": "Wilverse"}, {"n": "012", "name": "Elânio César"}, {"n": "013", "name": "Lennon"}, {"n": "014", "name": "Long Lee"}, {"n": "015", "name": "Israel Rogers"}, {"n": "016", "name": "Ryan Cristian"}, {"n": "017", "name": "Kohaku"}, {"n": "018", "name": "Felipe Ferreira"}, {"n": "019", "name": "Vick"}, {"n": "020", "name": "Ronnie Harada"}, {"n": "021", "name": "Sara Harada"}, {"n": "022", "name": "Roberto Peres"}, {"n": "023", "name": "Athilio Henrique"}, {"n": "024", "name": "Rafaella Matos"}, {"n": "025", "name": "João Ricardo"}, {"n": "026", "name": "Paulo Henrique"}, {"n": "027", "name": "Izabela Moura"}, {"n": "028", "name": "Paulinha"}, {"n": "029", "name": "Rebeka Stinson"}, {"n": "030", "name": "Sophie Librelon"}, {"n": "031", "name": "Diogo Walker"}, {"n": "032", "name": "Ana Moreira"}, {"n": "033", "name": "Vitor Soares"}, {"n": "035", "name": "Rubens Junior"}, {"n": "036", "name": "Mariana Júlia"}, {"n": "038", "name": "Tiago Gomes"}, {"n": "039", "name": "Wandley Silva"}, {"n": "040", "name": "Emiya"}, {"n": "041", "name": "Will Nagarato"}, {"n": "042", "name": "Ju Matoso"}, {"n": "043", "name": "Samuel Alves"}, {"n": "044", "name": "Davi Ferreira"}, {"n": "045", "name": "Brener Trevas"}, {"n": "046", "name": "Gandra Peter"}, {"n": "047", "name": "Giovanna Furini"}, {"n": "048", "name": "Janne Mire"}, {"n": "051", "name": "Gabriel Vitor"}, {"n": "052", "name": "Evelyn"}, {"n": "053", "name": "Gabriel Henrique"}, {"n": "054", "name": "Breno ZForce", "ig": "be_polycarpo"}, {"n": "055", "name": "Guilherme"}, {"n": "056", "name": "Xado"}, {"n": "057", "name": "Ally Rocha"}, {"n": "058", "name": "Tay"}, {"n": "083", "name": "Aly Gomes ZForce"}, {"n": "084", "name": "Troco do Pão"}, {"n": "086", "name": "Camila Uchirra"}, {"n": "087", "name": "Mael"}, {"n": "089", "name": "Ado Viana NXP"}, {"n": "090", "name": "Ale Russo"}, {"n": "092", "name": "Raquel Gomes"}, {"n": "093", "name": "Andres Luiz"}, {"n": "096", "name": "Alex"}, {"n": "097", "name": "Vitória Ribeiro"}, {"n": "101", "name": "Chrystian Félix"}, {"n": "104", "name": "Danilo Henrique"}, {"n": "105", "name": "Clauz - Fotógrafo"}, {"n": "106", "name": "Deka - Fotógrafo"}, {"n": "108", "name": "Thiago - Fotógrafo"}, {"n": "109", "name": "XP Diário"}, {"n": "110", "name": "Gabriel Silva"}, {"n": "112", "name": "Thalles"}, {"n": "113", "name": "Mary"}, {"n": "114", "name": "Gustavo Lima"}, {"n": "115", "name": "Logantônio"}, {"n": "116", "name": "Rafael Souza"}, {"n": "117", "name": "Geanderson"}, {"n": "119", "name": "Suh Silva"}, {"n": "120", "name": "Bárbara Tamires"}, {"n": "121", "name": "Warley Martins"}, {"n": "125", "name": "Diegon Kenshin"}, {"n": "126", "name": "Augustus"}, {"n": "127", "name": "Yasmin Emanuelle"}, {"n": "128", "name": "Augusto Caires"}, {"n": "129", "name": "Ana Luiza"}, {"n": "130", "name": "Paolla Moon"}, {"n": "131", "name": "Edy"}, {"n": "132", "name": "Mateus Reis"}, {"n": "133", "name": "Hyakuya"}, {"n": "135", "name": "Chanzinha"}, {"n": "136", "name": "Ra Morais"}, {"n": "137", "name": "Dyoxx"}, {"n": "138", "name": "Vine Oliveira"}, {"n": "139", "name": "Nanda Gonçalves"}, {"n": "140", "name": "João Luís"}, {"n": "141", "name": "Ninja"}, {"n": "142", "name": "Angel Manini"}, {"n": "143", "name": "Henrique Reis"}, {"n": "145", "name": "Karollyne Nunes"}, {"n": "147", "name": "Gleidson Luiz"}, {"n": "150", "name": "Sabrina Sasa"}, {"n": "151", "name": "Igor Esmera"}];
 const SIZE = 12; // figurinhas por grupo (tem que bater com os arquivos mind/g0.mind, g1.mind...)
 const GROUPS = [];
 for (let i = 0; i < STICKERS.length; i += SIZE) GROUPS.push(STICKERS.slice(i, i + SIZE));
@@ -104,8 +108,8 @@ function build(gi) {
     assets += `<img id="img${i}" src="img/${s.n}.jpg" crossorigin="anonymous">`;
     if (s.video) assets += `<video id="vid${i}" src="${s.video}" loop playsinline webkit-playsinline crossorigin="anonymous" preload="auto"></video>`;
     ents += s.video
-      ? `<a-entity mindar-image-target="targetIndex: ${i}" data-i="${i}"><a-plane src="#vid${i}" width="1" height="${H}" position="0 0 0.01"></a-plane></a-entity>`
-      : `<a-entity mindar-image-target="targetIndex: ${i}" data-i="${i}">
+      ? `<a-entity mindar-image-target="targetIndex: ${i}" data-i="${i}"><a-entity class="ctl"><a-plane src="#vid${i}" width="1" height="${H}" position="0 0 0.01"></a-plane></a-entity></a-entity>`
+      : `<a-entity mindar-image-target="targetIndex: ${i}" data-i="${i}"><a-entity class="ctl">
           <a-entity class="pop" scale="0.001 0.001 0.001">
             <a-plane width="1.1" height="${H+0.1}" position="0 0 -0.01" material="shader: flat; color: #7B2FF7; opacity: 0.85; transparent: true"
               animation="property: material.color; from: #7B2FF7; to: #FF2E9A; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
@@ -113,7 +117,7 @@ function build(gi) {
             <a-plane width="0.22" height="${H+0.4}" position="-0.8 0 0.005" rotation="0 0 20" material="shader: flat; color: #37DAE8; opacity: 0.28; transparent: true"
               animation="property: position; from: -0.8 0 0.005; to: 0.8 0 0.005; dur: 1800; loop: true; easing: easeInOutQuad"></a-plane>
           </a-entity>
-        </a-entity>`;
+        </a-entity></a-entity>`;
   });
   scene.innerHTML = assets + `</a-assets><a-camera position="0 0 0" look-controls="enabled: false"></a-camera>` + ents;
   document.body.appendChild(scene);
@@ -130,6 +134,10 @@ function found(g, i, t) {
   $("hint").style.display = "none";
   $("num").textContent = s.n; $("name").textContent = s.name;
   $("info").style.display = "flex";
+  ctl = t.querySelector(".ctl"); resetCtl();
+  const ig = $("ig"); ig.classList.remove("show");
+  if (s.ig) { ig.href = "https://instagram.com/" + s.ig; ig.textContent = "Abrir Instagram @" + s.ig; $("tip").textContent = "1 dedo gira · 2 dedos aumentam · toque para ver o Instagram"; }
+  else { ig.removeAttribute("href"); $("tip").textContent = "1 dedo gira · 2 dedos aumentam"; }
   const pop = t.querySelector(".pop");
   if (pop) {
     pop.setAttribute("animation__in", "property: scale; from: 0.6 0.6 0.6; to: 1.08 1.08 1.08; dur: 450; easing: easeOutBack");
@@ -142,7 +150,7 @@ function lost(i, t) {
   const v = $("vid" + i); if (v) v.pause();
   const pop = t.querySelector(".pop");
   if (pop) { ["animation__in","animation__lift","animation__float"].forEach(a => pop.removeAttribute(a)); pop.setAttribute("scale","0.001 0.001 0.001"); pop.setAttribute("position","0 0 0"); pop.setAttribute("rotation","0 0 0"); }
-  if (current === i) { current = null; $("info").style.display = "none"; $("hint").style.display = "block"; }
+  if (current === i) { current = null; ctl = null; $("ig").classList.remove("show"); $("info").style.display = "none"; $("hint").style.display = "block"; }
 }
 
 async function open(gi, btn) {
@@ -170,6 +178,37 @@ function close() {
   $("start").style.display = "block";
   document.documentElement.classList.remove("ar");
 }
+/* Interatividade: 1 dedo gira, 2 dedos aumentam/diminuem, toque mostra o Instagram */
+let ctl = null, rx = 0, ry = 0, sc = 1, t0 = null, pinch = null, moved = false, tStart = 0;
+function resetCtl() { rx = 0; ry = 0; sc = 1; applyCtl(); }
+function applyCtl() { if (!ctl) return; ctl.object3D.rotation.set(rx, ry, 0); ctl.object3D.scale.set(sc, sc, sc); }
+const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+const onUI = e => e.target.closest && e.target.closest("#hud, #info");
+document.addEventListener("touchstart", e => {
+  if (!scene || onUI(e)) return;
+  if (e.touches.length === 1) { t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; moved = false; tStart = Date.now(); }
+  if (e.touches.length === 2) { pinch = { d: dist(e.touches[0], e.touches[1]), s: sc }; moved = true; }
+}, { passive: true });
+document.addEventListener("touchmove", e => {
+  if (!scene || !ctl || onUI(e)) return;
+  e.preventDefault();
+  if (e.touches.length === 2 && pinch) {
+    sc = Math.min(3, Math.max(0.5, pinch.s * dist(e.touches[0], e.touches[1]) / pinch.d)); applyCtl();
+  } else if (e.touches.length === 1 && t0) {
+    const dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+    ry += dx * 0.012; rx = Math.max(-1.2, Math.min(1.2, rx + dy * 0.012));
+    t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; applyCtl();
+  }
+}, { passive: false });
+document.addEventListener("touchend", e => {
+  if (!scene || onUI(e)) return;
+  if (e.touches.length < 2) pinch = null;
+  if (e.touches.length === 0) {
+    if (!moved && Date.now() - tStart < 350 && ctl && $("ig").getAttribute("href")) $("ig").classList.add("show");
+    t0 = null;
+  }
+});
 $("groups").addEventListener("click", e => { const b = e.target.closest(".g"); if (b && !scene) open(+b.dataset.i, b); });
 $("back").addEventListener("click", close);
 }
