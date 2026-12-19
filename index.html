@@ -75,7 +75,27 @@ html.ar,html.ar body{touch-action:none}
 .cover .by a{color:var(--bone);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(236,230,228,.4)}
 .g{background:rgba(30,7,13,.7);border-style:dashed;border-color:rgba(236,230,228,.25)}
 .credit{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
-@media (prefers-reduced-motion:reduce){#info{animation:none}.band span{animation:none}}
+
+/* Páginas do álbum com as figurinhas coladas */
+.album{display:flex;flex-direction:column;gap:14px}
+.page{background:linear-gradient(180deg,#3A0E12,#24070B);border:1px solid rgba(236,230,228,.16);border-radius:4px;padding:10px 10px 12px;box-shadow:inset 0 0 30px rgba(0,0,0,.45)}
+.page header{display:flex;justify-content:space-between;font-family:Montserrat,Sora,sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,230,228,.75);padding:0 2px 8px;border-bottom:1px solid rgba(236,230,228,.14);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{position:relative;aspect-ratio:3/4;border-radius:4px;padding:0;overflow:hidden;appearance:none;font-family:inherit}
+button.slot{border:3px solid #C9CED6;background:#111;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.5);transform:rotate(var(--r,0deg));transition:transform .15s}
+button.slot:nth-child(3n){--r:-1.2deg}button.slot:nth-child(4n+1){--r:.9deg}
+button.slot img{width:100%;height:100%;object-fit:cover;display:block}
+button.slot i{position:absolute;right:3px;top:3px;font-style:normal;font-size:9px;font-weight:800;padding:1px 4px;border-radius:3px;background:rgba(0,0,0,.65);color:#fff}
+button.slot:active{transform:scale(.95)}
+button.slot:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+.c-lend{border-color:#F5C518!important;box-shadow:0 0 12px rgba(245,197,24,.55)!important}
+.c-jur{border-color:#38B6D6!important}.c-conv{border-color:#3DBE6B!important}.c-apo{border-color:#FF5FA8!important}.c-dest{border-color:#9B59F5!important}.c-com{border-color:#C9CED6!important}
+.slot.empty{border:1.5px dashed rgba(236,230,228,.28);background:rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:4px}
+.slot.empty b{font-family:Montserrat,Sora,sans-serif;font-size:15px;font-weight:800;color:rgba(236,230,228,.4)}
+.slot.empty small{font-size:9px;line-height:1.2;color:rgba(236,230,228,.45);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (prefers-reduced-motion:reduce){#info{animation:none}button.slot{transform:none}.band span{animation:none}}
 </style>
 </head>
 <body>
@@ -99,12 +119,12 @@ html.ar,html.ar body{touch-action:none}
     <div class="ar">Edição realidade aumentada</div>
     <div class="by">Álbum idealizado por Haizza · <a href="https://instagram.com/haizzabr" target="_blank" rel="noopener">@haizzabr</a></div>
   </div>
-  <p>Escolha o grupo da figurinha, aponte a câmera para ela no álbum e veja ela ganhar vida.</p>
+  <p>Toque numa figurinha colada abaixo, aponte a câmera para ela no seu álbum e veja ela ganhar vida.</p>
   <div class="band" aria-hidden="true"><span>DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // </span></div>
-  <div class="exe"><div class="bar"><span>FIGURINHAS.EXE</span><span>_ □ ×</span></div><div class="body">
-    <div class="groups" id="groups"></div>
+  <div class="exe"><div class="bar"><span>ÁLBUM.EXE</span><span>_ □ ×</span></div><div class="body">
+    <div class="album" id="groups"></div>
   </div></div>
-  <div class="press">▶ Press start: escolha um grupo</div>
+  <div class="press">▶ Press start: toque numa figurinha</div>
   <div id="err"></div>
   <div class="credit">Card Collection Cosplay © Haizza · Realidade aumentada por ZFORCE</div>
 </div></div>
@@ -117,17 +137,27 @@ html.ar,html.ar body{touch-action:none}
 {
 /* Lista das figurinhas. Vídeo: video:"videos/054.mp4". Instagram: ig:"usuario" (sem @) */
 const STICKERS = [{"n": "000", "name": "Haizza", "ig": "haizzabr"}, {"n": "001", "name": "Ícaro", "ig": "ick.cosplay"}, {"n": "002", "name": "Ayu Bacos", "ig": "ayu.bacos"}, {"n": "003", "name": "Saky Ch4n", "ig": "saky_ch4n"}, {"n": "004", "name": "Julha", "ig": "juhlets"}, {"n": "005", "name": "Luisa", "ig": "luisapachecod"}, {"n": "006", "name": "Shirou", "ig": "shirou8d"}, {"n": "007", "name": "Dancard", "ig": "dancard.cosplay"}, {"n": "008", "name": "Nessie", "ig": "nessiecos"}, {"n": "009", "name": "Mélanya", "ig": "enchanted.mel"}, {"n": "011", "name": "Wilverse", "ig": "wilverse_oficial"}, {"n": "012", "name": "Elânio César", "ig": "kyloren.mineiro"}, {"n": "013", "name": "Lennon", "ig": "popurry_fursuit"}, {"n": "014", "name": "Long Lee", "ig": "kakashi_hatake_341"}, {"n": "015", "name": "Israel Rogers", "ig": "israelrogers_"}, {"n": "016", "name": "Ryan Cristian", "ig": "ryankn54"}, {"n": "017", "name": "Kohaku", "ig": "kohaku_kitsune_"}, {"n": "018", "name": "Felipe Ferreira", "ig": "felipe_ph195"}, {"n": "019", "name": "Vick", "ig": "th_vick"}, {"n": "020", "name": "Ronnie Harada", "ig": "ronnieharada"}, {"n": "021", "name": "Sara Harada", "ig": "harada.sarah_"}, {"n": "022", "name": "Roberto Peres", "ig": "aglaron_sarion"}, {"n": "023", "name": "Athilio Henrique", "ig": "xmighattynogokux"}, {"n": "024", "name": "Rafaella Matos", "ig": "little.rafi.cos"}, {"n": "025", "name": "João Ricardo", "ig": "joao_r_cirilo"}, {"n": "026", "name": "Paulo Henrique", "ig": "cosjack_fotos"}, {"n": "027", "name": "Izabela Moura", "ig": "mourahbe"}, {"n": "028", "name": "Paulinha", "ig": "little_paulinha_"}, {"n": "029", "name": "Rebeka Stinson", "ig": "petteka_"}, {"n": "030", "name": "Sophie Librelon", "ig": "cos_sophie"}, {"n": "031", "name": "Diogo Walker", "ig": "soldado_invernal_bucky"}, {"n": "032", "name": "Ana Moreira", "ig": "kiipp3r"}, {"n": "033", "name": "Vitor Soares", "ig": "hiino.cosplay"}, {"n": "035", "name": "Rubens Junior", "ig": "nuvens.cos"}, {"n": "036", "name": "Mariana Júlia", "ig": "maju.cosplay"}, {"n": "038", "name": "Tiago Gomes", "ig": "nightmare_mornings"}, {"n": "039", "name": "Wandley Silva", "ig": "sonamy_gameroficial"}, {"n": "040", "name": "Emiya", "ig": "emiya.cosplay"}, {"n": "041", "name": "Will Nagarato", "ig": "nagarato2"}, {"n": "042", "name": "Ju Matoso", "ig": "jumatoso_cos"}, {"n": "043", "name": "Samuel Alves"}, {"n": "044", "name": "Davi Ferreira"}, {"n": "045", "name": "Brener Trevas", "ig": "dollycombiscoito"}, {"n": "046", "name": "Gandra Peter", "ig": "gandrapeter"}, {"n": "047", "name": "Giovanna Furini", "ig": "gifurini.cosplay"}, {"n": "048", "name": "Janne Mire", "ig": "mirejanne"}, {"n": "051", "name": "Gabriel Vitor", "ig": "gabriel.vitorr1"}, {"n": "052", "name": "Evelyn", "ig": "eeveefrompokemon"}, {"n": "053", "name": "Gabriel Henrique", "ig": "gabs.fxcos"}, {"n": "054", "name": "Breno ZForce", "ig": "be_polycarpo"}, {"n": "055", "name": "Guilherme", "ig": "guilhermeap_243"}, {"n": "056", "name": "Xado", "ig": "xado.cos"}, {"n": "057", "name": "Ally Rocha", "ig": "allyxcosplay"}, {"n": "058", "name": "Tay", "ig": "onlyou_cos"}, {"n": "083", "name": "Aly Gomes ZForce", "ig": "aly_yallow"}, {"n": "084", "name": "Troco do Pão", "ig": "trocodopao_oficial"}, {"n": "086", "name": "Camila Uchirra", "ig": "camila_uchirra"}, {"n": "087", "name": "Mael", "ig": "marcos_mael"}, {"n": "089", "name": "Ado Viana NXP", "ig": "adoviana"}, {"n": "090", "name": "Ale Russo", "ig": "alerusso.cos"}, {"n": "092", "name": "Raquel Gomes", "ig": "raquelgomes773"}, {"n": "093", "name": "Andres Luiz", "ig": "andres_herlis"}, {"n": "096", "name": "Alex", "ig": "cheese.coss"}, {"n": "097", "name": "Vitória Ribeiro", "ig": "elly_cos"}, {"n": "101", "name": "Chrystian Félix", "ig": "chrystoca"}, {"n": "104", "name": "Danilo Henrique", "ig": "danilohenry_ofc"}, {"n": "105", "name": "Clauz - Fotógrafo", "ig": "clauz_silva"}, {"n": "106", "name": "Deka - Fotógrafo", "ig": "dekacosplay"}, {"n": "108", "name": "Thiago - Fotógrafo", "ig": "tiagoximenez"}, {"n": "109", "name": "XP Diário", "ig": "xpdiarioofc"}, {"n": "110", "name": "Gabriel Silva"}, {"n": "112", "name": "Thalles", "ig": "thallesalex80"}, {"n": "113", "name": "Mary", "ig": "mary.mimi_swan"}, {"n": "114", "name": "Gustavo Lima", "ig": "ghostmgbh"}, {"n": "115", "name": "Logantônio", "ig": "logantonio_allheroes"}, {"n": "116", "name": "Rafael Souza", "ig": "o_rafa_san"}, {"n": "117", "name": "Geanderson", "ig": "geanneres_personal"}, {"n": "119", "name": "Suh Silva", "ig": "suh4052"}, {"n": "120", "name": "Bárbara Tamires", "ig": "barbaratamirescosplay"}, {"n": "121", "name": "Warley Martins", "ig": "warleymcw"}, {"n": "125", "name": "Diegon Kenshin", "ig": "diego_kenshin"}, {"n": "126", "name": "Augustus", "ig": "cos_augustus"}, {"n": "127", "name": "Yasmin Emanuelle", "ig": "_cytre"}, {"n": "128", "name": "Augusto Caires", "ig": "angu_cos"}, {"n": "129", "name": "Ana Luiza", "ig": "analu_artes0301"}, {"n": "130", "name": "Paolla Moon", "ig": "blue.moon.jinxed.cosplayer"}, {"n": "131", "name": "Edy", "ig": "edy.ohara"}, {"n": "132", "name": "Mateus Reis", "ig": "mateus_doares"}, {"n": "133", "name": "Hyakuya", "ig": "hyakuyaoficial"}, {"n": "135", "name": "Chanzinha", "ig": "achanziinha"}, {"n": "136", "name": "Ra Morais", "ig": "she_loki_br"}, {"n": "137", "name": "Dyoxx", "ig": "mndy1.s"}, {"n": "138", "name": "Vine Oliveira", "ig": "vinedeoliveira7"}, {"n": "139", "name": "Nanda Gonçalves", "ig": "daeneryscos"}, {"n": "140", "name": "João Luís", "ig": "joaobronze"}, {"n": "141", "name": "Ninja", "ig": "hellh_ein"}, {"n": "142", "name": "Angel Manini", "ig": "angelmanini"}, {"n": "143", "name": "Henrique Reis", "ig": "henryycos"}, {"n": "145", "name": "Karollyne Nunes", "ig": "d.k4ru"}, {"n": "147", "name": "Gleidson Luiz", "ig": "gleidsonluizorlando"}, {"n": "150", "name": "Sabrina Sasa", "ig": "sasaowo_"}, {"n": "151", "name": "Igor Esmera"}];
+/* Cadastro do guia (nome, categoria) — usado para montar as páginas do álbum */
+const ALBUM = {"000": ["Haizza", "lend"], "001": ["Ícaro", "jur"], "002": ["Ayu Bacos", "jur"], "003": ["Saky Ch4n", "jur"], "004": ["Julha", "jur"], "005": ["Luisa", "jur"], "006": ["Shirou", "jur"], "007": ["Dancard", "jur"], "008": ["Nessie", "jur"], "009": ["Mélanya", "jur"], "011": ["Wilverse", "com"], "012": ["Elânio César", "com"], "013": ["Lennon", "com"], "014": ["Long Lee", "com"], "015": ["Israel Rogers", "apo"], "016": ["Ryan Cristian", "com"], "017": ["Kohaku", "com"], "018": ["Felipe Ferreira", "com"], "019": ["Vick", "com"], "020": ["Ronnie Harada", "dest"], "021": ["Sara Harada", "com"], "022": ["Roberto Peres", "com"], "023": ["Athilio Henrique", "com"], "024": ["Rafaella Matos", "com"], "025": ["João Ricardo", "dest"], "026": ["Paulo Henrique", "com"], "027": ["Izabela Moura", "com"], "028": ["Paulinha", "com"], "029": ["Rebeka Stinson", "com"], "030": ["Sophie Librelon", "dest"], "031": ["Diogo Walker", "com"], "032": ["Ana Moreira", "com"], "033": ["Vitor Soares", "com"], "035": ["Rubens Junior", "dest"], "036": ["Mariana Júlia", "com"], "038": ["Tiago Gomes", "com"], "039": ["Wandley Silva", "com"], "040": ["Emiya", "dest"], "041": ["Will Nagarato", "com"], "042": ["Ju Matoso", "com"], "043": ["Samuel Alves", "com"], "044": ["Davi Ferreira", "com"], "045": ["Brener Trevas", "dest"], "046": ["Gandra Peter", "com"], "047": ["Giovanna Furini", "com"], "048": ["Janne Mire", "com"], "051": ["Gabriel Vitor", "com"], "052": ["Evelyn", "com"], "053": ["Gabriel Henrique", "com"], "054": ["Bê | ZFORCE", "conv"], "055": ["Guilherme", "dest"], "056": ["Xado", "com"], "057": ["Ally Rocha", "com"], "058": ["Tay", "com"], "059": ["Pedro Costa", "com"], "060": ["Babi", "dest"], "061": ["Lukinha", "com"], "062": ["Red", "com"], "063": ["Mariana Moreira", "com"], "064": ["Carolina", "com"], "065": ["Lara", "com"], "066": ["Calebe", "com"], "067": ["Dream :3", "apo"], "068": ["Pedro Henrique", "com"], "069": ["Brendon | Maciota", "com"], "070": ["Luiz Felipe", "apo"], "071": ["Artur Calede", "com"], "073": ["Heitor | Natsuki", "com"], "075": ["Luís", "com"], "076": ["Fernando Monteiro", "com"], "078": ["Vivian Duarte", "com"], "079": ["Daniel Soares", "com"], "080": ["Pablo Damasceno", "dest"], "081": ["Kevin Augusto", "com"], "083": ["Aly Gomes | ZFORCE", "conv"], "084": ["Troco do Pão", "com"], "086": ["Camila Uchirra", "com"], "087": ["Mael", "com"], "089": ["Ado Viana | NXP", "conv"], "090": ["Ale Russo", "dest"], "092": ["Raquel Gomes", "com"], "093": ["Andres Luiz", "com"], "096": ["Alex", "com"], "097": ["Vitória Ribeiro", "com"], "101": ["Chrystian Félix", "com"], "104": ["Danilo Henrique", "conv"], "105": ["Clauz - Fotógrafo", "conv"], "106": ["Deka - Fotógrafo", "conv"], "108": ["Thiago - Fotógrafo", "conv"], "109": ["XP Diário", "conv"], "110": ["Gabriel Silva", "dest"], "112": ["Thalles", "com"], "113": ["Mary", "com"], "114": ["Gustavo Lima", "com"], "115": ["Logantônio", "dest"], "116": ["Rafael Souza", "com"], "117": ["Geanderson", "com"], "119": ["Suh Silva", "com"], "120": ["Bárbara Tamires", "dest"], "121": ["Warley Martins", "com"], "125": ["Diegon Kenshin", "conv"], "126": ["Augustus", "com"], "127": ["Yasmin Emanuelle", "com"], "128": ["Augusto Caires", "com"], "129": ["Ana Luiza", "com"], "130": ["Paolla Moon", "com"], "131": ["Edy", "com"], "132": ["Mateus Reis", "com"], "133": ["Hyakuya", "com"], "135": ["Chanzinha", "com"], "136": ["Ra Morais", "com"], "137": ["Dyoxx", "com"], "138": ["Vine Oliveira", "com"], "139": ["Nanda Gonçalves", "com"], "140": ["João Luís", "com"], "141": ["Ninja", "com"], "142": ["Angel Manini", "com"], "143": ["Henrique Reis", "com"], "145": ["Karollyne Nunes", "com"], "147": ["Gleidson Luiz", "com"], "150": ["Sabrina (Sasa)", "com"], "151": ["Igor (Esmera)", "com"]};
 const SIZE = 12; // figurinhas por grupo (tem que bater com os arquivos mind/g0.mind, g1.mind...)
 const GROUPS = [];
 for (let i = 0; i < STICKERS.length; i += SIZE) GROUPS.push(STICKERS.slice(i, i + SIZE));
 const H = 4/3;
 const $ = id => document.getElementById(id);
 
-$("groups").innerHTML = GROUPS.map((g, i) => `
-  <button class="g" data-i="${i}" aria-label="Figurinhas ${g[0].n} a ${g[g.length-1].n}">
-    <span class="th">${g.slice(0,3).map(s => `<img src="img/${s.n}.jpg" alt="" loading="lazy">`).join("")}</span>
-    <b>${g[0].n}–${g[g.length-1].n}</b>
-  </button>`).join("");
+const where = {}; GROUPS.forEach((g, gi) => g.forEach(st => where[st.n] = gi));
+const PER = 12, pages = [];
+for (let a = 0; a <= 151; a += PER) pages.push(a);
+$("groups").innerHTML = pages.map((a, pi) => {
+  const b = Math.min(a + PER - 1, 151), pad = k => String(k).padStart(3, "0");
+  let cells = "";
+  for (let k = a; k <= b; k++) {
+    const n = pad(k), r = ALBUM[n], cat = r ? r[1] : "";
+    if (n in where) cells += `<button class="slot c-${cat}" data-n="${n}" aria-label="Figurinha ${n}, ${r ? r[0] : ""}: abrir a câmera"><img src="img/${n}.jpg" alt="" loading="lazy"><i>${n}</i></button>`;
+    else cells += `<div class="slot empty${r ? " reg" : ""}"><b>${n}</b>${r ? `<small>${r[0]}</small>` : ""}</div>`;
+  }
+  return `<section class="page"><header><span>Pág. ${String(pi + 1).padStart(2, "0")}</span><span>${pad(a)}–${pad(b)}</span></header><div class="grid">${cells}</div></section>`;
+}).join("");
 
 let scene = null, current = null;
 
@@ -192,19 +222,19 @@ function lost(i, t) {
 
 async function open(gi, btn) {
   $("err").textContent = "";
-  const label = btn.querySelector("b").textContent; btn.querySelector("b").textContent = "Carregando…";
+  const g = GROUPS[gi], label = g[0].n + "–" + g[g.length - 1].n; btn.classList.add("loading");
   try {
     await build(gi);
     scene.querySelectorAll("video").forEach(v => { v.muted = true; v.play().then(() => { v.pause(); v.muted = false; }).catch(() => {}); });
     await scene.systems["mindar-image-system"].start();
     document.documentElement.classList.add("ar"); $("start").style.display = "none"; $("hud").style.display = "flex"; $("hint").style.display = "block";
-    $("grp").textContent = "Grupo " + label;
+    $("grp").textContent = "Figurinhas " + label;
   } catch (e) {
     console.error(e);
     $("err").textContent = "Não consegui abrir a câmera. Confira se o navegador tem permissão para usar a câmera.";
     close();
   }
-  btn.querySelector("b").textContent = label;
+  btn.classList.remove("loading");
 }
 function close() {
   try { scene && scene.systems["mindar-image-system"].stop(); } catch (e) {}
@@ -246,7 +276,7 @@ document.addEventListener("touchend", e => {
     t0 = null;
   }
 });
-$("groups").addEventListener("click", e => { const b = e.target.closest(".g"); if (b && !scene) open(+b.dataset.i, b); });
+$("groups").addEventListener("click", e => { const b = e.target.closest(".slot[data-n]"); if (b && !scene) open(where[b.dataset.n], b); });
 $("back").addEventListener("click", close);
 }
 </script>
