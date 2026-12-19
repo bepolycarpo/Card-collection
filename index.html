@@ -212,6 +212,7 @@ button.stk.c-dest{box-shadow:0 0 8px 1px rgba(155,89,245,.75)}
 .rv-cat{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:4px;background:var(--rb,#C9CED6);color:#111}
 .rv-btns{display:flex;flex-direction:column;gap:10px;width:min(80vw,320px)}
 .rv-btns .pill{justify-content:center}
+.rv-btns a.pill.zf{background:var(--ink);border:2px solid var(--lime);color:var(--lime)}
 .rv-btns a.pill{text-decoration:none;background:linear-gradient(90deg,var(--violet),var(--pink));border:0;font-weight:800}
 /* lendária: holográfico + brilho dourado + estrelinhas */
 #reveal.r-lend{--rb:#F5C518;--rc:rgba(245,197,24,.45)}
@@ -275,7 +276,7 @@ button.stk.c-dest{box-shadow:0 0 8px 1px rgba(155,89,245,.75)}
 <div id="reveal" role="dialog" aria-modal="true" aria-labelledby="rvName">
   <div class="rv-stage"><div class="rv-card" id="rvCard"><img id="rvImg" alt=""><div class="holo"></div><div class="glare"></div><div class="fx"></div></div></div>
   <div class="rv-cat" style="background:none;color:var(--muted);padding:0">Sua figurinha</div><div class="rv-name" id="rvName"></div><div class="rv-cat" id="rvCat"></div>
-  <div class="rv-btns"><button class="pill c" id="rvAr">📷 Abrir a câmera (realidade aumentada)</button><a class="pill" id="rvIg" target="_blank" rel="noopener"></a><button class="pill" id="rvClose">Voltar ao álbum</button></div>
+  <div class="rv-btns"><button class="pill c" id="rvAr">📷 Abrir a câmera (realidade aumentada)</button><a class="pill" id="rvIg" target="_blank" rel="noopener"></a><a class="pill zf" id="rvZf" href="https://instagram.com/zforce_ofc" target="_blank" rel="noopener">Instagram da ZFORCE · @zforce_ofc</a><button class="pill" id="rvClose">Voltar ao álbum</button></div>
 </div>
 <div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill c" id="grp"></span></div>
 <div id="hint">Procurando figurinha…</div>
@@ -568,6 +569,8 @@ document.addEventListener("touchend", e => {
 });
 
 /* ===== Tela da figurinha com efeito por cor ===== */
+/* integrantes da ZFORCE: a figurinha também mostra o Instagram da equipe */
+const ZF_TEAM = ["054", "083"];
 const CATN = { lend: "Lendária", jur: "Jurado(a)", conv: "Convidado especial", apo: "Apoiador(a)", dest: "Destaque", com: "Comunidade" };
 let rvN = null;
 function reveal(n) {
@@ -578,7 +581,8 @@ function reveal(n) {
   $("rvImg").src = "img/" + n + ".jpg";
   $("rvName").textContent = (st.name || r[0]) + " · " + (+n < 100 ? n.slice(1) : n);
   $("rvCat").textContent = CATN[cat] || "";
-  const ig = $("rvIg"); if (st.ig) { ig.href = "https://instagram.com/" + st.ig; ig.textContent = "@" + st.ig; ig.style.display = ""; } else ig.style.display = "none";
+  const ig = $("rvIg"); $("rvZf").style.display = ZF_TEAM.includes(n) ? "" : "none";
+  if (st.ig) { ig.href = "https://instagram.com/" + st.ig; ig.textContent = "@" + st.ig; ig.style.display = ""; } else ig.style.display = "none";
   $("rvAr").focus({ preventScroll: true });
 }
 function unreveal() { $("reveal").className = ""; rvN = null; }
