@@ -98,20 +98,21 @@ button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
 
 /* ===== Álbum folheável (recriação do Card Collection Cosplay 2026) ===== */
 .lead{text-align:center;font-size:14px}
-.bookwrap{perspective:2200px;display:flex;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.book{position:relative;width:min(100%,500px);aspect-ratio:210/297;transform-style:preserve-3d}
-.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,.8,.26,1);will-change:transform}
+.bookwrap{position:relative;width:min(100%,calc((100svh - 240px) * 1.414));margin:0 auto;perspective:2600px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:10px 0 14px}
+.book{position:relative;width:100%;aspect-ratio:420/297;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,.8,.26,1)}
+.book.zoom{width:200%}
+.book.nozt{transition:none}
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.65,.25,1);will-change:transform}
 .leaf.drag{transition:none}
 .leaf.gone{transform:rotateY(-180deg)}
 .leaf.far{visibility:hidden}
-.leaf .face.back{transition:opacity .15s}
-.leaf.gone .face.back{opacity:0;transition:opacity .2s .55s}
-.leaf.drag .face.back{opacity:1;transition:none}
-.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
-.face.back{transform:rotateY(180deg);border-radius:6px 2px 2px 6px;background:linear-gradient(90deg,#0b0a10,#16131f 60%,#0b0a10)}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 7%,transparent 90%,rgba(255,255,255,.06));}
-.face .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);opacity:var(--f,0)}
-.face.back .shade{background:linear-gradient(270deg,rgba(255,255,255,.12),rgba(0,0,0,.4) 80%)}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 5px 5px 0;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.face.back{transform:rotateY(180deg);border-radius:5px 0 0 5px}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.12) 5%,transparent 12%,transparent 94%,rgba(255,255,255,.05))}
+.face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,.12) 5%,transparent 12%,transparent 94%,rgba(255,255,255,.05))}
+.face .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 75%);opacity:var(--f,0)}
+.face.back .shade{background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,0) 75%)}
+.zoomhint{text-align:center;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--dim)}
 .pg{position:absolute;inset:0;font-family:Montserrat,Sora,sans-serif;color:#fff}
 .nav{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--muted)}
 .nav .pill{min-width:52px;justify-content:center;font-size:20px;background:var(--panel)}
@@ -122,36 +123,36 @@ button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
 .p-cover .mt2{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#7a1f4c,#1d0620);clip-path:polygon(0 40%,18% 18%,30% 34%,46% 10%,62% 36%,80% 16%,100% 38%,100% 100%,0 100%)}
 .p-cover .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 8%,#fff,transparent),radial-gradient(1px 1px at 30% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 6%,#fff,transparent),radial-gradient(1px 1px at 88% 24%,#fff,transparent),radial-gradient(1px 1px at 50% 4%,#fff,transparent),radial-gradient(1px 1px at 8% 30%,#fff,transparent)}
 .p-cover .ttl{position:absolute;left:6%;right:6%;top:40%;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.p-cover .ttl h2{margin:0;font-size:clamp(17px,5.2vw,24px);font-weight:800;letter-spacing:.01em}
-.p-cover .ttl p{margin:6px 0 0;color:#fff;font-size:clamp(8px,2.3vw,10.5px);font-weight:700;line-height:1.35;text-transform:uppercase}
+.p-cover .ttl h2{margin:0;font-size:calc(var(--pw,370px)*0.0546);font-weight:800;letter-spacing:.01em}
+.p-cover .ttl p{margin:6px 0 0;color:#fff;font-size:calc(var(--pw,370px)*0.0242);font-weight:700;line-height:1.35;text-transform:uppercase}
 .p-cover .hzc{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:44%;color:#fff;opacity:.95}
-.p-cover .ar{position:absolute;left:50%;top:60%;transform:translateX(-50%);padding:5px 10px;background:var(--lime);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.p-cover .hint{position:absolute;right:5%;bottom:4%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;animation:nudge 1.6s ease-in-out infinite}
+.p-cover .ar{position:absolute;left:50%;top:60%;transform:translateX(-50%);padding:.5em 1em;background:var(--lime);color:var(--ink);font-size:calc(var(--pw,370px)*.026);font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.p-cover .hint{font-size:calc(var(--pw,370px)*.027)!important;position:absolute;right:5%;bottom:4%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(-6px)}}
 /* intro */
 .p-intro{background:linear-gradient(180deg,#8ec5ec 0,#8ec5ec 84%,#2f6b35 84%);display:grid;grid-template-columns:24% 1fr;color:#222}
 .p-intro .col{background:#e8a33b;border-right:4px solid #e4c544;display:flex;flex-direction:column;gap:3%;padding:4% 7%}
 .p-intro .main{padding:4% 5% 3%;display:flex;flex-direction:column;gap:2.2%;min-width:0}
-.p-intro h3{margin:0;text-align:center;font-size:clamp(13px,4vw,18px);font-weight:800;line-height:1.05;color:#1e1e1e}
-.p-intro .sub{text-align:center;font-size:clamp(7px,2vw,9px);font-weight:800}
-.p-intro .box{background:#e8a33b;border-radius:10px;padding:4% 5%;font-size:clamp(5.6px,1.65vw,7.6px);line-height:1.35;font-weight:600}
+.p-intro h3{margin:0;text-align:center;font-size:calc(var(--pw,370px)*0.0420);font-weight:800;line-height:1.05;color:#1e1e1e}
+.p-intro .sub{text-align:center;font-size:calc(var(--pw,370px)*0.0210);font-weight:800}
+.p-intro .box{background:#e8a33b;border-radius:10px;padding:4% 5%;font-size:calc(var(--pw,370px)*0.0173);line-height:1.35;font-weight:600}
 .p-intro .box b{font-weight:800}
 .p-intro .box h4{margin:4px 0 2px;font-size:1.15em;font-weight:800;text-align:center;letter-spacing:.04em}
 .p-intro .cats{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
 .p-intro .cats span::before{content:"";display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:3px;vertical-align:-1px;background:var(--c);border:1px solid #0004}
-.p-intro .disc{background:#4f74a8;color:#fff;font-size:clamp(5.6px,1.6vw,7.4px);line-height:1.35;padding:3% 4%;text-align:center;font-weight:600}
+.p-intro .disc{background:#4f74a8;color:#fff;font-size:calc(var(--pw,370px)*0.0168);line-height:1.35;padding:3% 4%;text-align:center;font-weight:600}
 .p-intro .bot{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:auto}
 .p-intro .bot .cell{color:#3a3a3a;flex:1;text-transform:none}
-.p-intro .bot>div{display:flex;flex-direction:column;gap:3px;font-size:clamp(5.6px,1.6vw,7.4px);font-weight:800;color:#fff;text-align:center;text-transform:uppercase}
+.p-intro .bot>div{display:flex;flex-direction:column;gap:3px;font-size:calc(var(--pw,370px)*0.0168);font-weight:800;color:#fff;text-align:center;text-transform:uppercase}
 /* folhas de figurinhas */
 .p-sheet{background:radial-gradient(40% 20% at 70% 85%,rgba(255,46,154,.35),transparent 70%),radial-gradient(50% 30% at 20% 50%,rgba(80,110,255,.28),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(160,180,255,.18) 47%,transparent 54%),linear-gradient(160deg,#141419,#06060a 60%,#121018);display:grid;grid-template-columns:1fr 7%;padding:3% 1.5% 3% 3%}
 .p-sheet.lft{grid-template-columns:7% 1fr;padding:3% 3% 3% 1.5%}
-.p-sheet .side{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(9px,2.8vw,13px);letter-spacing:.04em;color:#fff}
+.p-sheet .side{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--pw,370px)*0.0294);letter-spacing:.04em;color:#fff}
 .p-sheet.rgt .side{transform:none}
 .p-sheet .cells{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:2% 2.2%;min-height:0}
 .cell{position:relative;background:#f2f2f2;color:#3a3a3a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:1px;min-height:0;overflow:hidden}
-.cell b{font-size:clamp(13px,4.2vw,20px);font-weight:800;line-height:1}
-.cell small{font-size:clamp(4.5px,1.35vw,6.5px);font-weight:800;line-height:1.15;margin-top:3px;text-transform:uppercase}
+.cell b{font-size:calc(var(--pw,370px)*0.0441);font-weight:800;line-height:1}
+.cell small{font-size:calc(var(--pw,370px)*0.0142);font-weight:800;line-height:1.15;margin-top:3px;text-transform:uppercase}
 .cell .glued{display:block;border:0;padding:0;margin:0}
 button.stk.glued{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:100%;max-width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:2px}
 button.stk.glued img{width:100%;height:100%;object-fit:cover}
@@ -159,16 +160,33 @@ button.stk{appearance:none;border:0;padding:0;cursor:pointer;font:inherit;box-sh
 button.stk.loading{animation:pulse .8s ease-in-out infinite alternate}
 button.stk:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
 .cell.ban{background:linear-gradient(160deg,#28224a,#0d0b18);color:#fff;justify-content:flex-start;padding:8% 6%;gap:6%}
-.cell.ban em{font-style:normal;font-size:clamp(5px,1.5vw,7px);font-weight:800;line-height:1.25;letter-spacing:.06em}
+.cell.ban em{font-style:normal;font-size:calc(var(--pw,370px)*0.0158);font-weight:800;line-height:1.25;letter-spacing:.06em}
 .cell.ban svg{width:100%;margin-top:auto;color:#fff}
-.apoio{grid-column:1/-1;background:linear-gradient(90deg,#1b0f33,#3a1550 50%,#0f1f3a);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:800;font-size:clamp(9px,2.8vw,13px);letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
+.apoio{grid-column:1/-1;background:linear-gradient(90deg,#1b0f33,#3a1550 50%,#0f1f3a);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:800;font-size:calc(var(--pw,370px)*0.0294);letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
 .apoio i{font-style:normal;color:#ffd23f;text-shadow:0 0 8px #ff4f9c}
 /* contracapa */
 .p-back{background:radial-gradient(60% 40% at 50% 30%,#7a2a8a,transparent 70%),linear-gradient(180deg,#25124f,#6e2063 55%,#b8443e);display:flex;flex-direction:column;justify-content:flex-end;padding:8% 7%;gap:4%}
-.p-back p{margin:0;color:#fff;font-size:clamp(8px,2.4vw,11px);font-weight:800;line-height:1.45;text-transform:uppercase}
-.p-back .zf{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#fff;text-transform:uppercase}
-.p-back .zf img{width:72px}
+.p-back p{margin:0;color:#fff;font-size:calc(var(--pw,370px)*0.0252);font-weight:800;line-height:1.45;text-transform:uppercase}
+.p-back .zf{display:flex;align-items:center;gap:8px;font-size:calc(var(--pw,370px)*.026);font-weight:800;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.p-back .zf img{width:calc(var(--pw,370px)*.19)}
 
+
+/* homenagem ao Haizza e créditos */
+.p-hom{background:radial-gradient(70% 45% at 30% 15%,rgba(142,42,36,.7),transparent 70%),linear-gradient(180deg,#3A0A0C,#2D0506 50%,#1E070D);color:#ECE6E4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 9% 7%;gap:3.5%}
+.p-hom .k{font-size:calc(var(--pw,370px)*.03);font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.p-hom h3{margin:0;font-size:calc(var(--pw,370px)*.075);font-weight:800;line-height:1.05}
+.p-hom svg{width:70%;color:#ECE6E4}
+.p-hom p{margin:0;color:#ECE6E4;font-size:calc(var(--pw,370px)*.034);line-height:1.5;font-weight:600}
+.p-hom p b{font-weight:800}
+.p-hom .sig{margin-top:auto;font-size:calc(var(--pw,370px)*.03);font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.p-hom a,.p-cred a{color:inherit}
+.p-cred{background:linear-gradient(160deg,#141419,#06060a 60%,#121018);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:5%;padding:10% 10%}
+.p-cred .row{border-left:3px solid var(--c,#fff);padding-left:5%}
+.p-cred .row span{display:block;font-size:calc(var(--pw,370px)*.028);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--c,#fff)}
+.p-cred .row b{display:block;font-size:calc(var(--pw,370px)*.055);font-weight:800;margin-top:2%}
+.p-cred .row small{display:block;font-size:calc(var(--pw,370px)*.03);color:#c9c3d6;margin-top:1%;line-height:1.4}
+.p-cred .zfl{width:42%;margin-top:4%}
+.p-cred .motto{font-size:calc(var(--pw,370px)*.03);font-weight:800;letter-spacing:.14em;color:var(--pink);text-transform:uppercase}
 /* ===== Efeitos por cor de borda ===== */
 button.stk.glued::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;background-position:150% 0;opacity:0}
 button.stk.c-lend::after,button.stk.c-dest::after,button.stk.c-jur::after,button.stk.c-conv::after,button.stk.c-apo::after{opacity:1;animation:sweep 3.2s ease-in-out infinite}
@@ -226,7 +244,7 @@ button.stk.c-dest{animation:neon 2.6s ease-in-out infinite}
 /* comunidade: brilho prata */
 #reveal.r-com{--rb:#C9CED6;--rc:rgba(220,225,235,.3)}
 #reveal.r-com .fx{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);background-size:250% 100%;animation:sweepfx 2.8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){#info{animation:none}button.stk,button.stk::after,.rv-card,.rv-card *{animation:none!important}.leaf{transition:none}.p-cover .hint{animation:none}button.slot{transform:none}.band span{animation:none}}
+@media (prefers-reduced-motion:reduce){#info{animation:none}button.stk,button.stk::after,.rv-card,.rv-card *{animation:none!important}.leaf{transition:none}.p-cover .hint{font-size:calc(var(--pw,370px)*.027)!important;animation:none}button.slot{transform:none}.band span{animation:none}}
 </style>
 </head>
 <body>
@@ -247,10 +265,11 @@ button.stk.c-dest{animation:neon 2.6s ease-in-out infinite}
   <div class="bookwrap">
     <div id="book" class="book" aria-roledescription="álbum" aria-live="polite"></div>
   </div>
-  <div class="nav"><button class="pill" id="prev" aria-label="Folha anterior">‹</button><span id="pg">1 / 1</span><button class="pill" id="next" aria-label="Próxima folha">›</button></div>
+  <div class="nav"><button class="pill" id="prev" aria-label="Voltar página">‹</button><span id="pg"></span><button class="pill" id="zbtn" aria-label="Aproximar">🔍</button><button class="pill" id="next" aria-label="Passar página">›</button></div>
+  <div class="zoomhint">Pinça com dois dedos ou toque duas vezes para aproximar uma página</div>
   <div id="err"></div>
   <div class="band" aria-hidden="true"><span>DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // </span></div>
-  <div class="credit">Card Collection Cosplay 2026 © Haizza · Realidade aumentada por ZFORCE</div>
+  <div class="credit">Álbum criado por Haizza · Site e realidade aumentada feitos pela ZFORCE</div>
 </div></div>
 <div id="reveal" role="dialog" aria-modal="true" aria-labelledby="rvName">
   <div class="rv-stage"><div class="rv-card" id="rvCard"><img id="rvImg" alt=""><div class="holo"></div><div class="glare"></div><div class="fx"></div></div></div>
@@ -311,48 +330,123 @@ const LEAVES = [
 ];
 for (let a = 11, i = 3; a <= 131; a += 12, i++) LEAVES.push(sheet(range(a, a + 11), i));
 LEAVES.push(sheet(range(143, 151), LEAVES.length, `<div class="apoio">Apoio: <i>Tropeiro Nerd</i></div>`));
+LEAVES.push(`<div class="pg p-hom"><div class="k">Homenagem</div><h3>Obrigado, Haizza</h3>${HZ}
+  <p>Este álbum é <b>do Haizza</b>. A ideia, as fotos, a escolha de cada cosplayer, o design de cada página e de cada figurinha: <b>tudo foi feito por ele</b>.</p>
+  <p>O Card Collection Cosplay 2026 existe porque o Haizza decidiu eternizar a nossa comunidade em papel.</p>
+  <p>A ZFORCE só entrou com a parte dos nerds do computador: o site, a realidade aumentada e este álbum digital. <b>Todo o resto é Haizza.</b></p>
+  <div class="sig"><a href="https://instagram.com/haizzabr" target="_blank" rel="noopener">@haizzabr</a></div></div>`);
+LEAVES.push(`<div class="pg p-cred">
+  <div class="row" style="--c:#F5C518"><span>Criação, fotos e produção</span><b>Haizza</b><small>Fotografia &amp; Conteúdo Geek · <a href="https://instagram.com/haizzabr" target="_blank" rel="noopener">@haizzabr</a></small></div>
+  <div class="row" style="--c:#C8F135"><span>Álbum digital e realidade aumentada</span><b>ZFORCE</b><small>Site feito pela equipe · <a href="https://instagram.com/zforce_ofc" target="_blank" rel="noopener">@zforce_ofc</a></small></div>
+  <div class="row" style="--c:#FF5FA8"><span>Apoio</span><b>Tropeiro Nerd</b></div>
+  <img class="zfl" src="zforce-logo.svg" alt="ZFORCE"><div class="motto">De nerds, para nerds</div></div>`);
 LEAVES.push(`<div class="pg p-back"><p>Colecione histórias.<br>Celebre talentos.<br>Eternize memórias.<br>Porque o verdadeiro tesouro deste álbum<br>não são as figurinhas…<br>são os cosplayers que fazem parte dele.</p>
   <div class="zf"><img src="zforce-logo.svg" alt="ZFORCE"><span>Realidade aumentada</span></div></div>`);
 
-const book = $("book");
-book.innerHTML = LEAVES.map((h, i) => `<div class="leaf" style="z-index:${LEAVES.length - i}"><div class="face front">${h}<div class="shade"></div></div><div class="face back"><div class="shade"></div></div></div>`).join("");
+const book = $("book"), wrap = book.parentElement;
+/* folhas: frente = página da direita, verso = página da esquerda da próxima abertura */
+const NL = Math.ceil(LEAVES.length / 2);
+book.innerHTML = Array.from({ length: NL }, (_, k) => `<div class="leaf"><div class="face front">${LEAVES[2 * k]}<div class="shade"></div></div><div class="face back">${LEAVES[2 * k + 1] || ""}<div class="shade"></div></div></div>`).join("");
 const leaves = [...book.children];
-let page = 0;
-function show() {
-  leaves.forEach((l, i) => { l.classList.toggle("gone", i < page); l.classList.toggle("far", i < page - 1 || i > page + 1); l.style.transform = ""; l.style.removeProperty("--f"); l.inert = i !== page; });
-  $("pg").textContent = `${page + 1} / ${leaves.length}`;
-  $("prev").disabled = page === 0; $("next").disabled = page === leaves.length - 1;
+let s = 0, zoom = false, side = "R";
+function fit() { book.style.setProperty("--pw", (book.offsetWidth / 2) + "px"); }
+function place(noAnim) {
+  book.classList.toggle("nozt", !!noAnim);
+  let x = 0;
+  if (zoom) x = side === "R" ? -50 : 0;
+  else if (s === 0) x = -25; else if (s === NL) x = 25;
+  book.style.transform = `translateX(${x}%)`;
+  if (noAnim) { book.offsetWidth; book.classList.remove("nozt"); }
 }
-function go(d) { page = Math.max(0, Math.min(leaves.length - 1, page + d)); show(); }
+function show(turning) {
+  leaves.forEach((l, i) => {
+    const gone = i < s;
+    l.classList.toggle("gone", gone);
+    l.classList.toggle("far", i < s - 2 || i > s + 1);
+    l.style.transform = ""; l.style.removeProperty("--f");
+    l.style.zIndex = i === turning ? 3 * NL : gone ? i + 1 : 2 * NL - i;
+    l.inert = !(i === s || i === s - 1);
+  });
+  if (turning != null) setTimeout(() => show(), 820);
+  const lbl = s === 0 ? "Capa" : s === NL ? "Contracapa" : `Págs. ${2 * s - 1}–${2 * s}`;
+  $("pg").textContent = zoom && s > 0 && s < NL ? `Pág. ${side === "L" ? 2 * s - 1 : 2 * s}` : lbl;
+  $("prev").disabled = s === 0 && (!zoom || side === "R") ; $("next").disabled = s === NL;
+  $("zbtn").textContent = zoom ? "↙︎" : "🔍"; $("zbtn").setAttribute("aria-label", zoom ? "Ver página dupla" : "Aproximar");
+  place();
+}
+function flip(d) { const t = d > 0 ? s : s - 1; s += d; show(t); }
+function go(d) {
+  if (!zoom) { if ((d > 0 && s < NL) || (d < 0 && s > 0)) flip(d); return; }
+  if (d > 0) {
+    if (side === "L" && s < NL) { side = "R"; show(); }
+    else if (s < NL) { flip(1); side = s === NL ? "L" : "L"; show(s - 1); }
+  } else {
+    if (side === "R" && s > 0) { side = "L"; show(); }
+    else if (s > 0) { flip(-1); side = "R"; show(s); }
+  }
+}
+function setZoom(z, sd) {
+  zoom = z; side = sd || side;
+  if (s === 0) side = "R"; if (s === NL) side = "L";
+  book.classList.toggle("zoom", zoom); fit(); show();
+}
 $("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
-document.addEventListener("keydown", e => { if (scene) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
-show();
+$("zbtn").onclick = () => setZoom(!zoom, "R");
+addEventListener("resize", () => { fit(); place(true); });
+document.addEventListener("keydown", e => { if (scene || rvN) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+fit(); show(); place(true);
 
-/* arrastar com o dedo: puxar para a esquerda vira a folha, para a direita volta */
-let sx = 0, sy = 0, drag = null, bMoved = false, W = 1, raf = 0, st = 0;
-book.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; st = performance.now(); bMoved = false; drag = null; W = book.offsetWidth; });
-book.addEventListener("pointermove", e => {
-  if (e.buttons === 0 && e.pointerType === "mouse") return;
+/* gestos: arrastar vira a folha; pinça ou toque duplo aproxima/afasta */
+let sx = 0, sy = 0, drag = null, bMoved = false, raf = 0, st = 0, lastTap = 0, pinch0 = 0;
+const pts = new Map();
+const sideAt = x => { const r = wrap.getBoundingClientRect(); return x < r.left + r.width / 2 ? "L" : "R"; };
+wrap.addEventListener("pointerdown", e => {
+  pts.set(e.pointerId, e);
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (drag) { drag.l.classList.remove("drag"); drag = null; show(); } return; }
+  sx = e.clientX; sy = e.clientY; st = performance.now(); bMoved = false; drag = null;
+});
+wrap.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (!zoom && d / pinch0 > 1.25) { bMoved = true; setZoom(true, sideAt((a.clientX + b.clientX) / 2)); pinch0 = d; }
+    else if (zoom && d / pinch0 < .8) { bMoved = true; setZoom(false); pinch0 = d; }
+    return;
+  }
   const dx = e.clientX - sx, dy = e.clientY - sy;
   if (!drag) {
     if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
     bMoved = true;
-    if (dx < 0 && page < leaves.length - 1) drag = { l: leaves[page], dir: 1 };
-    else if (dx > 0 && page > 0) drag = { l: leaves[page - 1], dir: -1 };
+    if (zoom) { drag = { z: true }; return; }
+    if (dx < 0 && s < NL) drag = { l: leaves[s], dir: 1 };
+    else if (dx > 0 && s > 0) drag = { l: leaves[s - 1], dir: -1 };
     else return;
-    drag.l.classList.add("drag"); try { book.setPointerCapture(e.pointerId); } catch (_) {}
+    drag.l.classList.add("drag"); drag.l.style.zIndex = 3 * NL; drag.l.classList.remove("far");
+    try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
   }
+  if (drag.z) return;
+  const W = wrap.offsetWidth * .5;
   const f = Math.max(0, Math.min(1, drag.dir === 1 ? -dx / W : 1 - dx / W));
-  const l = drag.l; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { l.style.transform = `rotateY(${-180 * f}deg)`; l.style.setProperty("--f", Math.sin(f * Math.PI).toFixed(3)); });
+  const l = drag.l; cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => { l.style.transform = `rotateY(${-180 * f}deg)`; l.style.setProperty("--f", Math.sin(f * Math.PI).toFixed(3)); });
 });
 function end(e) {
-  if (!drag) return;
-  const dx = e.clientX - sx, l = drag.l, dir = drag.dir; drag = null;
-  cancelAnimationFrame(raf); l.classList.remove("drag");
+  pts.delete(e.pointerId);
+  const dx = e.clientX - sx;
+  if (!drag) {
+    if (!bMoved && e.type === "pointerup" && !e.target.closest(".stk")) {
+      const now = performance.now();
+      if (now - lastTap < 300) { lastTap = 0; setZoom(!zoom, sideAt(e.clientX)); } else lastTap = now;
+    }
+    return;
+  }
+  const d = drag; drag = null; cancelAnimationFrame(raf);
   const fast = Math.abs(dx) > 30 && performance.now() - st < 320;
-  if (Math.abs(dx) > W * .22 || fast) go(dir); else show();
+  if (d.z) { if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); return; }
+  d.l.classList.remove("drag");
+  if (Math.abs(dx) > wrap.offsetWidth * .18 || fast) flip(d.dir); else show();
 }
-book.addEventListener("pointerup", end); book.addEventListener("pointercancel", end);
+wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end);
 
 let scene = null, current = null;
 
@@ -502,7 +596,7 @@ function tilt(e) {
 }
 $("reveal").addEventListener("pointermove", tilt);
 $("reveal").addEventListener("pointerleave", () => { rvc.style.transform = ""; });
-book.addEventListener("click", e => { if (bMoved) { bMoved = false; return; } const b = e.target.closest(".stk[data-n]"); if (b && !scene) reveal(b.dataset.n); });
+wrap.addEventListener("click", e => { if (bMoved) { bMoved = false; return; } const b = e.target.closest(".stk[data-n]"); if (b && !scene) reveal(b.dataset.n); });
 $("back").addEventListener("click", close);
 }
 </script>
