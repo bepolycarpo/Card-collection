@@ -107,7 +107,8 @@ button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
 .leaf.gone{transform:rotateY(-180deg)}
 .leaf.far{visibility:hidden}
 .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 5px 5px 0;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-.face.back{transform:rotateY(180deg);border-radius:5px 0 0 5px}
+.face.front{transform:translateZ(.1px)}
+.face.back{transform:rotateY(180deg) translateZ(.1px);border-radius:5px 0 0 5px}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.12) 5%,transparent 12%,transparent 94%,rgba(255,255,255,.05))}
 .face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,.12) 5%,transparent 12%,transparent 94%,rgba(255,255,255,.05))}
 .face .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 75%);opacity:var(--f,0)}
@@ -127,7 +128,7 @@ button.slot.loading{animation:pulse .8s ease-in-out infinite alternate}
 .p-cover .ttl p{margin:6px 0 0;color:#fff;font-size:calc(var(--pw,370px)*0.0242);font-weight:700;line-height:1.35;text-transform:uppercase}
 .p-cover .hzc{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:44%;color:#fff;opacity:.95}
 .p-cover .ar{position:absolute;left:50%;top:60%;transform:translateX(-50%);padding:.5em 1em;background:var(--lime);color:var(--ink);font-size:calc(var(--pw,370px)*.026);font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.p-cover .hint{font-size:calc(var(--pw,370px)*.027)!important;position:absolute;right:5%;bottom:4%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;animation:nudge 1.6s ease-in-out infinite}
+.p-cover .hint{font-size:calc(var(--pw,370px)*.027)!important;position:absolute;right:5%;bottom:4%;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 @keyframes nudge{50%{transform:translateX(-6px)}}
 /* intro */
 .p-intro{background:linear-gradient(180deg,#8ec5ec 0,#8ec5ec 84%,#2f6b35 84%);display:grid;grid-template-columns:24% 1fr;color:#222}
@@ -187,15 +188,15 @@ button.stk:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
 .p-cred .row small{display:block;font-size:calc(var(--pw,370px)*.03);color:#c9c3d6;margin-top:1%;line-height:1.4}
 .p-cred .zfl{width:42%;margin-top:4%}
 .p-cred .motto{font-size:calc(var(--pw,370px)*.03);font-weight:800;letter-spacing:.14em;color:var(--pink);text-transform:uppercase}
-/* ===== Efeitos por cor de borda ===== */
-button.stk.glued::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;background-position:150% 0;opacity:0}
-button.stk.c-lend::after,button.stk.c-dest::after,button.stk.c-jur::after,button.stk.c-conv::after,button.stk.c-apo::after{opacity:1;animation:sweep 3.2s ease-in-out infinite}
-button.stk.c-dest::after{animation-delay:.6s}button.stk.c-jur::after{animation-delay:1.2s}button.stk.c-conv::after{animation-delay:1.8s}button.stk.c-apo::after{animation-delay:2.4s}
-@keyframes sweep{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
-button.stk.c-lend{animation:gold 2.2s ease-in-out infinite;z-index:1}
+/* ===== Efeitos por cor de borda =====
+   No álbum o brilho é estático (no iPhone, efeito animado dentro da folha 3D "vaza" através da página por cima).
+   A animação completa fica na tela da figurinha. */
+button.stk.glued::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 58%);opacity:0}
+button.stk.c-lend::after,button.stk.c-dest::after{opacity:1}
+button.stk.c-lend::after{background:linear-gradient(125deg,rgba(255,0,128,.12),rgba(255,215,0,.16) 30%,rgba(0,255,213,.12) 55%,rgba(123,47,247,.14) 80%)}
+button.stk.c-lend{box-shadow:0 0 10px 2px rgba(255,210,60,.8)}
+button.stk.c-dest{box-shadow:0 0 8px 1px rgba(155,89,245,.75)}
 @keyframes gold{50%{box-shadow:0 0 14px 3px rgba(255,210,60,.85),0 0 30px 6px rgba(255,170,0,.35)}}
-button.stk.c-dest{animation:neon 2.6s ease-in-out infinite}
-@keyframes neon{50%{box-shadow:0 0 12px 2px rgba(155,89,245,.8)}}
 /* tela da figurinha */
 #reveal{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:radial-gradient(60% 45% at 50% 40%,var(--rc,rgba(255,255,255,.15)),transparent 70%),rgba(8,4,12,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #reveal.on{display:flex;animation:fade .25s ease}
